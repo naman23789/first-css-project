@@ -1,1 +1,0 @@
-{"name":"Local: vontest","url":"c:\\Users\\ACER\\Desktop\\coding\\contest\\vontest.cpp","tests":[{"id":1795254485928,"input":"6 3 15 25\n10 20 12 30 18 10\n1 4 5\n3 5 -2\n4 6 10\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\ACER\\Desktop\\coding\\contest\\vontest.cpp","group":"local","local":true}
