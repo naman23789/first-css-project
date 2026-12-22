@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Seva  Seva Script</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#home">+ Hospital <b>Seva</b></a>
+  <div class="links">
+    <a href="#doctors">Doctors</a><a href="#beds">Beds</a><a href="#bookings">My bookings</a>
+    <a href="#blood">Blood</a><a href="#emergency">Emergency</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="home"><div class="wrap">
+  <h1>A simpler hospital visit</h1>
+  <p>Book doctors. Check beds online. Get help faster. Healthcare should not begin with a queue.</p>
+  <div class="btns">
+    <a class="btn" href="#doctors">Book a doctor</a>
+    <a class="btn ghost" href="#beds">Check beds</a>
+    <a class="btn red" href="#emergency">Get emergency help</a>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>One web. Six essential services.</h2>
+  <p class="sub">A single, student-friendly hub for everyday hospital needs.</p>
+  <div class="grid g3">
+    <a class="card" href="#doctors"><div class="ico">🩺</div><h3>Doctors</h3><p>Find and book specialists.</p></a>
+    <a class="card" href="#beds"><div class="ico">🛏️</div><h3>Beds</h3><p>See capacity before arrival.</p></a>
+    <a class="card" href="#bookings"><div class="ico">📅</div><h3>My Bookings</h3><p>Keep appointments together.</p></a>
+    <a class="card" href="#emergency"><div class="ico">🚑</div><h3>Emergency</h3><p>Request urgent help.</p></a>
+    <a class="card" href="#blood"><div class="ico">🩸</div><h3>Blood</h3><p>Check stock and request a unit.</p></a>
+    <a class="card" href="#contact"><div class="ico">✉️</div><h3>Contact</h3><p>Send a message through the form.</p></a>
+  </div>
+</div></section>
+
+<section id="doctors"><div class="wrap">
+  <h2>Book a doctor in four quick steps</h2>
+  <p class="sub">Booked slots lock automatically, so schedules stay accurate. For acute disease, book a doctor on call.</p>
+  <div class="two">
+    <div class="card">
+      <ol class="steps">
+        <li><span>1</span><div><b>Filter by specialty</b><small>Start with the care you need.</small></div></li>
+        <li><span>2</span><div><b>Enter patient name</b><small>Add the person being seen.</small></div></li>
+        <li><span>3</span><div><b>Choose an open slot</b><small>See available appointment times.</small></div></li>
+        <li><span>4</span><div><b>Confirm the booking</b><small>Your selected slot locks automatically.</small></div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <label for="spec">Specialty</label><select id="spec"></select>
+      <label for="doc">Doctor</label><select id="doc"></select>
+      <label for="pname">Patient name</label><input id="pname" placeholder="Full name" autocomplete="name">
+      <label>Open slots</label><div class="slots" id="slots"></div>
+      <button class="btn" id="confirm" style="margin-top:16px">Confirm booking</button>
+      <div class="msg" id="bmsg" role="status"></div>
+    </div>
+  </div>
+  <h2 style="margin-top:44px;font-size:1.4rem">Our specialists</h2>
+  <p class="sub">Tap a card to book with that doctor.</p>
+  <div class="grid g3" id="docgrid"></div>
+</div></section>
+
+<section id="beds"><div class="wrap">
+  <h2>See the beds before you arrive</h2>
+  <p class="sub">Capacity is visible at a glance, so you can plan the next step.</p>
+  <div class="grid g4" id="bedgrid"></div>
+</div></section>
+
+<section id="bookings"><div class="wrap">
+  <h2>Bookings that keep improving</h2>
+  <p class="sub">My Bookings lists every appointment in one place. Rate each visit from 1 to 5 stars.</p>
+  <div class="card" id="bklist"></div>
+</div></section>
+
+<section id="blood"><div class="wrap">
+  <h2>Blood support when every minute matters</h2>
+  <p class="sub">Check stock, request a unit, or register to donate.</p>
+  <div class="two">
+    <div class="card">
+      <div class="bgs" id="bgs"></div>
+      <button class="btn red" id="reqblood">Request selected group</button>
+      <div class="msg" id="blmsg" role="status">Pick a blood group above first.</div>
+    </div>
+    <div class="card">
+      <h3>Register as a donor</h3>
+      <label for="dn">Name</label><input id="dn" placeholder="Full name">
+      <label for="dg">Blood group</label><select id="dg"></select>
+      <button class="btn" id="regdonor" style="margin-top:16px">Register</button>
+      <div class="msg" id="dmsg" role="status"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="emergency"><div class="wrap">
+  <h2>Emergency help, one tap away</h2>
+  <p class="sub">Emergency is open 24x7.</p>
+  <div class="two">
+    <div class="card">
+      <p>Call ambulance</p>
+      <div class="big">108</div>
+      <a class="btn red" href="tel:108" style="margin:12px 0">Call 108 now</a>
+      <p>Live free emergency beds: <b id="efree">–</b> of 15.</p>
+    </div>
+    <div class="card">
+      <h3>Send a request</h3>
+      <label for="en">Name</label><input id="en" placeholder="Your name">
+      <label for="ep">Phone</label><input id="ep" type="tel" placeholder="10-digit mobile number" inputmode="numeric">
+      <label for="el">Pickup location</label><input id="el" placeholder="Where should we reach you?">
+      <button class="btn red" id="esend" style="margin-top:16px">Send emergency request</button>
+      <div class="msg" id="emsg" role="status"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Seva Script keeps care connected</h2>
+  <p class="sub">Book smarter. Arrive prepared. Get support faster.</p>
+  <div class="two">
+    <div class="card">
+      <p style="margin-bottom:14px"><span class="pill">OPD 9 AM–6 PM</span><span class="pill">Emergency 24x7</span></p>
+      <h3>Plan your visit</h3>
+      <p>Pick a specialist, check bed capacity, then travel. For urgent needs, call 108 or send an emergency request at any hour.</p>
+      <a class="btn" href="#doctors" style="margin-top:16px">Book a doctor</a>
+    </div>
+    <div class="card">
+      <h3>Send a message</h3>
+      <label for="cn">Name</label><input id="cn" placeholder="Your name">
+      <label for="ce">Email</label><input id="ce" type="email" placeholder="you@example.com">
+      <label for="cm">Message</label><textarea id="cm"></textarea>
+      <button class="btn" id="csend" style="margin-top:16px">Send message</button>
+      <div class="msg" id="cmsg" role="status"></div>
+    </div>
+  </div>
+</div></section>
+
+<footer>+ Seva Script · Team Git Well Soon · We pray git well soon.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

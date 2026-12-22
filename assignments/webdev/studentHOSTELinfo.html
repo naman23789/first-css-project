@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Information Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+    <div class="container-fluid">
+        <h3>Student Hostel Information</h3>
+        <h5>Submitted by: Naman Choudhary | LCI2026004 | CSAI | IIIT Lucknow</h5>
+        
+        <label id="msg" class="text-danger fw-bold mb-3 mt-2"></label>
+
+        <table class="table table-bordered table-striped" id="myTable">
+            <thead class="table-dark">
+                <tr>
+                    <th>S.No.</th>
+                    <th>Enrollment No.</th>
+                    <th>Month</th>
+                    <th>Room Charges</th>
+                    <th>Mess Charges</th>
+                    <th>Total Charges</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+            </tbody>
+            <tfoot>
+                <tr class="table-secondary">
+                    <td colspan="3" class="text-end fw-bold">Grand Total:</td>
+                    <td id="gRoom" class="fw-bold">0</td>
+                    <td id="gMess" class="fw-bold">0</td>
+                    <td id="gTotal" class="fw-bold">0</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <button class="btn btn-success" onclick="downloadExcel()">Download CSV</button>
+    </div>
+
+    <script>
+        let counter = 0;
+
+        function getMonthOptions() {
+            let selectStr = '<select class="form-select month-input">';
+            let months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            for(let i=0; i<months.length; i++) {
+                selectStr += '<option value="' + months[i] + '">' + months[i] + '</option>';
+            }
+            selectStr += '</select>';
+            return selectStr;
+        }
+
+        function hasDuplicates() {
+            let rows = document.getElementById("tbody").getElementsByTagName("tr");
+            let arr = [];
+            for(let i=0; i<rows.length; i++) {
+                let e = rows[i].querySelector('.enr-input').value;
+                let m = rows[i].querySelector('.month-input').value;
+                if(e != "") {
+                    let comb = e + "-" + m;
+                    for(let k=0; k<arr.length; k++) {
+                        if(arr[k] == comb) {
+                            return true;
+                        }
+                    }
+                    arr.push(comb);
+                }
+            }
+            return false;
+        }
+
+        function addRow() {
+            let body = document.getElementById("tbody");
+            let rows = body.getElementsByTagName("tr");
+            
+            for(let i=0; i<rows.length; i++) {
+                let enr = rows[i].querySelector('.enr-input').value;
+                let room = rows[i].querySelector('.room-input').value;
+                let mess = rows[i].querySelector('.mess-input').value;
+                
+                if(enr == "" || room == "" || mess == "") {
+                    document.getElementById("msg").innerHTML = "Please fill the empty row before adding a new one!";
+                    return;
+                }
+            }
+
+            if(hasDuplicates()) {
+                document.getElementById("msg").innerHTML = "Cannot add! Duplicate Enrollment No. found for the same month.";
+                return;
+            }
+
+            document.getElementById("msg").innerHTML = "";
+
+            let tr = document.createElement("tr");
+            
+            let td1 = '<td></td>';
+            let td2 = '<td><input type="text" class="form-control enr-input"></td>';
+            let td3 = '<td>' + getMonthOptions() + '</td>';
+            let td4 = '<td><input type="number" class="form-control room-input" oninput="calcTotal(this)"></td>';
+            let td5 = '<td><input type="number" class="form-control mess-input" oninput="calcTotal(this)"></td>';
+            let td6 = '<td><input type="number" class="form-control total-input" readonly></td>';
+            let td7 = '<td><button class="btn btn-primary btn-sm me-1" onclick="addRow()">+</button><button class="btn btn-danger btn-sm" onclick="removeRow(this)">-</button></td>';
+            
+            tr.innerHTML = td1 + td2 + td3 + td4 + td5 + td6 + td7;
+            body.appendChild(tr);
+            
+            updateSno();
+        }
+
+        function removeRow(btn) {
+            let row = btn.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+            updateSno();
+            calcGrandTotal();
+        }
+
+        function updateSno() {
+            let rows = document.getElementById("tbody").getElementsByTagName("tr");
+            for(let i=0; i<rows.length; i++) {
+                rows[i].cells[0].innerHTML = i + 1;
+            }
+        }
+
+        function calcTotal(elem) {
+            let row = elem.parentNode.parentNode;
+            let roomVal = row.querySelector('.room-input').value;
+            let messVal = row.querySelector('.mess-input').value;
+            
+            let r = 0;
+            let m = 0;
+            if(roomVal != "") r = parseFloat(roomVal);
+            if(messVal != "") m = parseFloat(messVal);
+            
+            row.querySelector('.total-input').value = r + m;
+            calcGrandTotal();
+        }
+
+        function calcGrandTotal() {
+            let rows = document.getElementById("tbody").getElementsByTagName("tr");
+            let sumRoom = 0;
+            let sumMess = 0;
+            let sumTot = 0;
+            
+            for(let i=0; i<rows.length; i++) {
+                let r = rows[i].querySelector('.room-input').value;
+                let m = rows[i].querySelector('.mess-input').value;
+                let t = rows[i].querySelector('.total-input').value;
+                
+                if(r != "") sumRoom += parseFloat(r);
+                if(m != "") sumMess += parseFloat(m);
+                if(t != "") sumTot += parseFloat(t);
+            }
+            
+            document.getElementById("gRoom").innerHTML = sumRoom;
+            document.getElementById("gMess").innerHTML = sumMess;
+            document.getElementById("gTotal").innerHTML = sumTot;
+        }
+
+        function downloadExcel() {
+            let rows = document.getElementById("tbody").getElementsByTagName("tr");
+            
+            for(let i=0; i<rows.length; i++) {
+                let enr = rows[i].querySelector('.enr-input').value;
+                let room = rows[i].querySelector('.room-input').value;
+                let mess = rows[i].querySelector('.mess-input').value;
+                if(enr == "" || room == "" || mess == "") {
+                    document.getElementById("msg").innerHTML = "Cannot download! There are partially filled rows.";
+                    return;
+                }
+            }
+
+            if(hasDuplicates()) {
+                document.getElementById("msg").innerHTML = "Cannot download! Duplicate Enrollment No. found for the same month.";
+                return;
+            }
+
+            document.getElementById("msg").innerHTML = "";
+
+            let csvData = "S.No.,Enrollment No.,Month,Room Charges,Mess Charges,Total Charges\n";
+            
+            for(let i=0; i<rows.length; i++) {
+                let sno = rows[i].cells[0].innerHTML;
+                let enr = rows[i].querySelector('.enr-input').value;
+                let mon = rows[i].querySelector('.month-input').value;
+                let room = rows[i].querySelector('.room-input').value;
+                let mess = rows[i].querySelector('.mess-input').value;
+                let tot = rows[i].querySelector('.total-input').value;
+                
+                csvData += sno + "," + enr + "," + mon + "," + room + "," + mess + "," + tot + "\n";
+            }
+            
+            csvData += ",,Grand Total," + document.getElementById("gRoom").innerHTML + "," + document.getElementById("gMess").innerHTML + "," + document.getElementById("gTotal").innerHTML + "\n";
+
+            let blob = new Blob([csvData], { type: 'text/csv' });
+            let a = document.createElement("a");
+            a.href = window.URL.createObjectURL(blob);
+            a.download = "student_hostel_info.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        window.onload = function() {
+            addRow();
+            let firstRow = document.getElementById("tbody").getElementsByTagName("tr")[0];
+            firstRow.querySelector('.enr-input').value = "LCI2026004";
+        };
+    </script>
+</body>
+</html>
